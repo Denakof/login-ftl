@@ -71,3 +71,45 @@ export default defineConfig([
   },
 ])
 ```
+
+## Local Keycloak (with this custom login theme)
+
+1. Build the theme jar:
+
+```bash
+npm run build-keycloak-theme
+```
+
+2. Start Keycloak (realm is auto-imported from `keycloak/realm-import/login-local-realm.json`):
+
+```bash
+npm run keycloak:up
+```
+
+If you changed CSS or login UI and want to force redeploy the latest theme jar:
+
+```bash
+npm run keycloak:rebuild-theme
+```
+
+3. Open Keycloak admin:
+
+`http://localhost:8080/admin`
+
+Credentials:
+
+- username: `admin`
+- password: `admin`
+
+4. Realm and client created by import:
+
+- Realm: `jepco-pro`
+- Client ID: `local-app`
+- Redirect URIs include:
+  - `http://localhost:8081/dashboard`
+  - `http://localhost:8081/*`
+  - `http://localhost:5173/*`
+
+5. OIDC issuer for your app:
+
+`http://localhost:8080/realms/jepco-pro`
