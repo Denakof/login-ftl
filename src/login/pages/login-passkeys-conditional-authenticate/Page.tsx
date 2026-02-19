@@ -29,7 +29,6 @@ export function Page() {
         usernameHidden,
         shouldDisplayAuthenticators,
         authenticators,
-        registrationDisabled,
         realm
     } = kcContext;
 
@@ -42,22 +41,7 @@ export function Page() {
     useScript({ webAuthnButtonId });
 
     return (
-        <Template
-            headerNode={msg("passkey-login-title")}
-            infoNode={
-                realm.registrationAllowed &&
-                !registrationDisabled && (
-                    <div id="kc-registration">
-                        <span>
-                            ${msg("noAccount")}{" "}
-                            <a tabIndex={6} href={url.registrationUrl}>
-                                {msg("doRegister")}
-                            </a>
-                        </span>
-                    </div>
-                )
-            }
-        >
+        <Template headerNode={msg("passkey-login-title")} displayInfo={false}>
             <form id="webauth" action={url.loginAction} method="post">
                 <input type="hidden" id="clientDataJSON" name="clientDataJSON" />
                 <input type="hidden" id="authenticatorData" name="authenticatorData" />

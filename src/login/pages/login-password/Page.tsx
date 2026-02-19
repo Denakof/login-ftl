@@ -83,22 +83,6 @@ export function Page() {
                                 />
                             )}
                         </div>
-                        <div className={kcClsx("kcFormGroupClass", "kcFormSettingClass")}>
-                            <div id="kc-form-options">
-                                <div className={kcClsx("kcFormOptionsWrapperClass")}>
-                                    {kcContext.realm.resetPasswordAllowed && (
-                                        <span>
-                                            <a
-                                                tabIndex={5}
-                                                href={kcContext.url.loginResetCredentialsUrl}
-                                            >
-                                                {msg("doForgotPassword")}
-                                            </a>
-                                        </span>
-                                    )}
-                                </div>
-                            </div>
-                        </div>
                         <div id="kc-form-buttons" className={kcClsx("kcFormGroupClass")}>
                             <input
                                 tabIndex={4}
@@ -161,3 +145,5 @@ export function Page() {
         </Template>
     );
 }
+
+

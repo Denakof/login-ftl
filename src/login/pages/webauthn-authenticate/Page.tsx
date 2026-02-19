@@ -24,7 +24,7 @@ export function Page() {
 
     const { kcClsx } = useKcClsx();
 
-    const { url, realm, registrationDisabled, authenticators, shouldDisplayAuthenticators } = kcContext;
+    const { url, authenticators, shouldDisplayAuthenticators } = kcContext;
 
     const { msg, msgStr, advancedMsg } = useI18n();
 
@@ -34,17 +34,7 @@ export function Page() {
 
     return (
         <Template
-            displayInfo={realm.registrationAllowed && !registrationDisabled}
-            infoNode={
-                <div id="kc-registration">
-                    <span>
-                        {msg("noAccount")}{" "}
-                        <a tabIndex={6} href={url.registrationUrl}>
-                            {msg("doRegister")}
-                        </a>
-                    </span>
-                </div>
-            }
+            displayInfo={false}
             headerNode={msg("webauthn-login-title")}
         >
             <div id="kc-form-webauthn" className={kcClsx("kcFormClass")}>

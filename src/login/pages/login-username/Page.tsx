@@ -11,7 +11,6 @@
 
 import { assert } from "tsafe/assert";
 import { useState } from "react";
-import { clsx } from "@keycloakify/login-ui/tools/clsx";
 import { useKcClsx } from "@keycloakify/login-ui/useKcClsx";
 import { useKcContext } from "../../KcContext";
 import { useI18n } from "../../i18n";
@@ -25,12 +24,10 @@ export function Page() {
     const { kcClsx } = useKcClsx();
 
     const {
-        social,
         realm,
         url,
         usernameHidden,
         login,
-        registrationDisabled,
         messagesPerField,
         enableWebAuthnConditionalUI,
         authenticators
@@ -47,71 +44,8 @@ export function Page() {
     return (
         <Template
             displayMessage={!messagesPerField.existsError("username")}
-            displayInfo={realm.password && realm.registrationAllowed && !registrationDisabled}
-            infoNode={
-                <div id="kc-registration">
-                    <span>
-                        {msg("noAccount")}
-                        <a tabIndex={6} href={url.registrationUrl}>
-                            {msg("doRegister")}
-                        </a>
-                    </span>
-                </div>
-            }
+            displayInfo={false}
             headerNode={msg("doLogIn")}
-            socialProvidersNode={
-                <>
-                    {realm.password &&
-                        social?.providers !== undefined &&
-                        social.providers.length !== 0 && (
-                            <div
-                                id="kc-social-providers"
-                                className={kcClsx("kcFormSocialAccountSectionClass")}
-                            >
-                                <hr />
-                                <h2>{msg("identity-provider-login-label")}</h2>
-                                <ul
-                                    className={kcClsx(
-                                        "kcFormSocialAccountListClass",
-                                        social.providers.length > 3 && "kcFormSocialAccountListGridClass"
-                                    )}
-                                >
-                                    {social.providers.map((...[p, , providers]) => (
-                                        <li key={p.alias}>
-                                            <a
-                                                id={`social-${p.alias}`}
-                                                className={kcClsx(
-                                                    "kcFormSocialAccountListButtonClass",
-                                                    providers.length > 3 && "kcFormSocialAccountGridItem"
-                                                )}
-                                                type="button"
-                                                href={p.loginUrl}
-                                            >
-                                                {p.iconClasses && (
-                                                    <i
-                                                        className={clsx(
-                                                            kcClsx("kcCommonLogoIdP"),
-                                                            p.iconClasses
-                                                        )}
-                                                        aria-hidden="true"
-                                                    ></i>
-                                                )}
-                                                <span
-                                                    className={clsx(
-                                                        kcClsx("kcFormSocialAccountNameClass"),
-                                                        p.iconClasses && "kc-social-icon-text"
-                                                    )}
-                                                >
-                                                    {p.displayName}
-                                                </span>
-                                            </a>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </div>
-                        )}
-                </>
-            }
         >
             <div id="kc-form">
                 <div id="kc-form-wrapper">
@@ -225,18 +159,6 @@ export function Page() {
                             </form>
                         </>
                     )}
-                    <br /> {/* We use a br here because kcMarginTopClass is not defined in login v1 */}
-                    <input
-                        id={webAuthnButtonId}
-                        type="button"
-                        className={kcClsx(
-                            "kcButtonClass",
-                            "kcButtonDefaultClass",
-                            "kcButtonBlockClass",
-                            "kcButtonLargeClass"
-                        )}
-                        value={msgStr("passkey-doAuthenticate")}
-                    />
                 </>
             )}
         </Template>

@@ -60,9 +60,9 @@ export const WithIdpAlias: Story = {
             brokerContext: {
                 username: "john.doe"
             },
-            realm: {
-                displayName: "MyRealm"
-            }
+            // realm: {
+            //     displayName: "MyRealm"
+            // }
         }
     }
 };

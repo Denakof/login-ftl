@@ -9,7 +9,7 @@
 
 /* eslint-disable */
 
-import type { ReactNode, MouseEvent } from "react";
+import type { ReactNode } from "react";
 import { useEffect } from "react";
 import { clsx } from "@keycloakify/login-ui/tools/clsx";
 import { kcSanitize } from "@keycloakify/login-ui/kcSanitize";
@@ -117,53 +117,13 @@ function TemplateContent(props: {
         i18n
     } = props;
 
-    const { msg, msgStr, currentLanguage, enabledLanguages } = i18n;
+    const { msg, msgStr, currentLanguage } = i18n;
 
-    const { languageTag: selectedLanguageTag, setLanguageTag, isRtl } = useLoginLocale(
-        currentLanguage.languageTag
-    );
+    const { isRtl } = useLoginLocale(currentLanguage.languageTag);
 
     useEffect(() => {
         document.documentElement.dir = isRtl ? "rtl" : "ltr";
     }, [isRtl]);
-
-    const localeOptions = enabledLanguages.filter(({ languageTag }) => {
-        const tag = languageTag.toLowerCase();
-        return tag.startsWith("en") || tag.startsWith("ar");
-    });
-
-    const activeLanguageTag = localeOptions.some(
-        ({ languageTag }) => languageTag === selectedLanguageTag
-    )
-        ? selectedLanguageTag
-        : currentLanguage.languageTag;
-
-    const getRegion = (tag: string) => {
-        const parts = tag.split(/[-_]/);
-        return parts.length > 1 ? parts[1].toUpperCase() : undefined;
-    };
-
-    const resolveLocaleHref = (tag: string, href?: string) => {
-        if (href && href !== "#") {
-            return href;
-        }
-
-        if (typeof window === "undefined") {
-            return href ?? "#";
-        }
-
-        const url = new URL(window.location.href);
-        url.searchParams.set("kc_locale", tag);
-        return url.toString();
-    };
-
-    const handleLocaleClick = (event: MouseEvent<HTMLAnchorElement>, tag: string, href?: string) => {
-        setLanguageTag(tag);
-
-        if (!href || href === "#") {
-            event.preventDefault();
-        }
-    };
 
     const headerContent = !(
         kcContext.auth !== undefined &&
@@ -197,31 +157,6 @@ function TemplateContent(props: {
     return (
         <div className={clsx(kcClsx("kcLoginClass"), "login-shell", isRtl && "rtl")}>
             <div className="login-card">
-                {localeOptions.length > 1 && (
-                    <div className="lang-switch" id="kc-locale">
-                        {localeOptions.map(({ languageTag: tag, label, href }) => {
-                            const region = getRegion(tag);
-                            const isActive = tag === activeLanguageTag;
-                            const resolvedHref = resolveLocaleHref(tag, href);
-
-                            return (
-                                <a
-                                    key={tag}
-                                    href={resolvedHref}
-                                    className={clsx("lang-button", isActive && "is-active")}
-                                    aria-current={isActive ? "true" : undefined}
-                                    onClick={event => handleLocaleClick(event, tag, resolvedHref)}
-                                >
-                                    <span>{label}</span>
-                                    {region !== undefined && (
-                                        <span className="lang-region">{region}</span>
-                                    )}
-                                </a>
-                            );
-                        })}
-                    </div>
-                )}
-
                 <div className="login-brand">
                     <div className="brand-logo">
                         <img

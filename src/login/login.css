@@ -4,7 +4,7 @@
   --login-primary: #2d63d6;
   --login-primary-700: #1f4fc2;
   --login-bg: #f5f6f8;
-  --login-card: #ffffff;
+  --login-card: #f0f5ff;
   --login-text: #1f2a44;
   --login-muted: #6b7280;
   --login-border: #e3e7ef;
@@ -82,52 +82,6 @@ body.login-body {
   z-index: 1;
 }
 
-.lang-switch {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-  background: #f3f5f9;
-  border: 1px solid var(--login-border);
-  border-radius: 14px;
-  padding: 6px;
-}
-
-#kc-locale {
-  position: static;
-  text-align: left;
-  z-index: auto;
-  width: auto;
-  top: auto;
-  right: auto;
-}
-
-.lang-button {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  padding: 8px 10px;
-  border-radius: 12px;
-  font-size: 13px;
-  font-weight: 600;
-  color: #4b5563;
-  text-decoration: none;
-  border: 1px solid transparent;
-  transition: all 0.2s ease;
-}
-
-.lang-button .lang-region {
-  font-size: 11px;
-  color: #7b8595;
-  font-weight: 700;
-}
-
-.lang-button.is-active {
-  background: var(--login-soft);
-  border-color: var(--login-primary);
-  color: var(--login-primary-700);
-}
-
 .login-brand {
   display: flex;
   flex-direction: column;
@@ -136,8 +90,8 @@ body.login-body {
 }
 
 .brand-logo {
-  width: 64px;
-  height: 64px;
+  width: 250px;
+  height: 170px;
   border-radius: 18px;
   border: none;
   background: #f0f5ff;
@@ -149,6 +103,8 @@ body.login-body {
 .brand-logo img {
   width: 100%;
   height: 100%;
+  max-width: 100%;
+  max-height: 100%;
   object-fit: contain;
   display: block;
 }
